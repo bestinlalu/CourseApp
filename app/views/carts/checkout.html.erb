@@ -1,0 +1,43 @@
+<% content_for :title, "Checkout" %>
+
+<h1 class="mb-4">Your Cart</h1>
+
+<% if @courses.empty? %>
+  <div class="alert alert-info">Your cart is empty.</div>
+  <%= link_to "Back to Courses", courses_path, class: "btn btn-primary" %>
+<% else %>
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 mb-4">
+    <% @courses.each do |course| %>
+      <div class="col">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body d-flex flex-column justify-content-between">
+            <div>
+              <h5 class="card-title"><%= course.title %></h5>
+              <p class="card-text mb-1"><strong>Instructor:</strong> <%= course.instructor_name %></p>
+              <p class="card-text mb-1"><strong>Schedule:</strong> <%= course.schedule %></p>
+              <p class="card-text mb-1"><strong>Capacity Left:</strong> <%= course.capacity_left %></p>
+              <p class="card-text"><strong>Waitlist Left:</strong> <%= course.waitlist_left %></p>
+            </div>
+            <div class="mt-3">
+              <%= button_to "Remove",
+                            remove_from_cart_path(course),
+                            method: :delete,
+                            data: { turbo_confirm: "Remove this course from cart?" },
+                            class: "btn btn-outline-danger btn-sm w-100" %>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="d-flex justify-content-between align-items-center">
+    <%= link_to "Back to Courses", courses_path, class: "btn btn-secondary" %>
+
+    <%= link_to "Enroll All",
+                save_cart_path,
+                method: :post,
+                data: { turbo_confirm: "Enroll in all courses in your cart?" },
+                class: "btn btn-success px-4" %>
+  </div>
+<% end %>

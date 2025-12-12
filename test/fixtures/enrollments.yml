@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  enrollment_number: MyString
+  course: one
+  student: one
+  phone_number: MyString
+  status: MyString
+
+two:
+  enrollment_number: MyString
+  course: two
+  student: two
+  phone_number: MyString
+  status: MyString

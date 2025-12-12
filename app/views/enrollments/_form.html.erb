@@ -1,0 +1,59 @@
+<div class="container my-4">
+  <div class="row justify-content-left">
+    <div class="col-md-8 col-lg-6">
+
+      <% student = current_user %>
+      <% if current_user.is_a?(Admin) %>
+        <% student = @student %>
+      <% end %>
+
+      <%= form_with(model: enrollment, url: enrollments_path(mode: "confirm", course_id: @course.id, student_id: student.id), method: :post, local: true) do |form| %>
+    <% if enrollment.errors.any? %>
+          <div class="alert alert-danger">
+            <h4><%= pluralize(enrollment.errors.count, "error") %> prohibited this enrollment from being saved:</h4>
+            <ul>
+              <% enrollment.errors.each do |error| %>
+                <li><%= error.full_message %></li>
+              <% end %>
+            </ul>
+          </div>
+        <% end %>
+
+        <!-- Course Title (read-only) -->
+        <div class="mb-3">
+          <%= label_tag :course_title, "Course Title", class: "form-label" %>
+          <%= text_field_tag :course_title, @course.title, class: "form-control", disabled: true %>
+        </div>
+
+        <!-- Student Name (read-only) -->
+        <div class="mb-3">
+          <%= label_tag :student_name, "Student Name", class: "form-label" %>
+          <%= text_field_tag :student_name, student.name, class: "form-control", disabled: true %>
+        </div>
+
+        <!-- Email (read-only) -->
+        <div class="mb-3">
+          <%= label_tag :student_email, "Email", class: "form-label" %>
+          <%= text_field_tag :student_email, student.email, class: "form-control", disabled: true %>
+        </div>
+
+        <div class="mb-3">
+          <%= form.label :phone_number %>
+          <%= form.text_field :phone_number,
+                value: (form.object.phone_number.presence || current_student&.phone_number),
+                class: "form-control" %>
+          <div class="form-text">Phone number is required for enrollments.</div>
+        </div>
+
+        <!-- Hidden fields for actual form submission -->
+        <%= form.hidden_field :course_id, value: @course.id %>
+        <%= form.hidden_field :student_id, value: student.id %>
+
+        <!-- Submit button -->
+        <div class="text-end">
+          <%= form.submit "Submit Enrollment", class: "btn btn-primary" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

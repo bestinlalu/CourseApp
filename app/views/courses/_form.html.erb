@@ -1,0 +1,45 @@
+<%= form_with(model: course) do |form| %>
+  <% if course.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(course.errors.count, "error") %> prohibited this course from being saved:</h2>
+
+      <ul>
+        <% course.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= form.label :title, class: "form-label" %>
+    <%= form.text_field :title, class: "form-control", required: true %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :instructor_name, class: "form-label" %>
+    <%= form.text_field :instructor_name, class: "form-control", required: true %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :description, class: "form-label" %>
+    <%= form.textarea :description, class: "form-control", required: true %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :schedule, class: "form-label" %>
+    <%= form.text_field :schedule, class: "form-control", required: true %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :capacity, class: "form-label" %>
+    <%= form.number_field :capacity, class: "form-control", required: true %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :waitlist_capacity, class: "form-label" %>
+    <%= form.number_field :waitlist_capacity, class: "form-control", required: true %>
+  </div>
+
+  <%= form.submit "Save", class: "btn btn-primary" %>
+<% end %>

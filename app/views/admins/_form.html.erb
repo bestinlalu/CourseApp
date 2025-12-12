@@ -1,0 +1,24 @@
+<%= form_with(model: admin, local: true, html: { class: "needs-validation" }) do |form| %>
+  <% if admin.errors.any? %>
+    <div class="alert alert-danger">
+      <h4><%= pluralize(admin.errors.count, "error") %> prohibited this admin from being saved:</h4>
+      <ul>
+        <% admin.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= form.label :name, class: "form-label" %>
+    <%= form.text_field :name, class: "form-control", required: true %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :email, class: "form-label" %>
+    <%= form.email_field :email, class: "form-control", required: true %>
+  </div>
+
+  <%= form.submit "Save", class: "btn btn-primary" %>
+<% end %>

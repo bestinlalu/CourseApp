@@ -1,0 +1,129 @@
+<p class="text-success"><%= notice %></p>
+
+<% content_for :title, "Courses" %>
+
+<h1 class="mb-4">Courses</h1>
+
+<%= form_with url: courses_path, method: :get, local: true, html: { class: "filters row g-2 align-items-center" } do %>
+  <div class="col-md-5">
+    <input type="text"
+           name="q"
+           value="<%= h(@q) %>"
+           class="form-control"
+           placeholder="Search title, instructor, description..." />
+  </div>
+  <div class="col-md-4">
+    <select name="instructor" class="form-select">
+      <option value="">All instructors</option>
+      <% @instructors.each do |inst| %>
+        <option value="<%= inst %>" <%= 'selected' if inst == @instructor %>><%= inst %></option>
+      <% end %>
+    </select>
+  </div>
+  <div class="col-md-3">
+    <button type="submit" class="btn btn-primary w-100">Search</button>
+  </div>
+<% end %>
+
+<%# Admin-only "Create new course" %>
+<% if current_user.is_a?(Admin) %>
+  <p style="margin-top:16px;">
+    <%= link_to 'Create new course', 
+    new_course_path, 
+    class: "btn btn-success" %>
+  </p>
+<% end %>
+
+<% if @courses.any? %>
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    <% @courses.each do |course| %>
+      <div class="col">
+        <article class="card h-100 shadow-sm" style="border:1px solid #ddd;padding:12px;border-radius:10px;">
+          <h3 style="margin:0 0 6px 0;"><%= link_to course.title, course_path(course) %></h3>
+          <p style="margin:2px 0;"><strong>Instructor:</strong> <%= course.instructor_name %></p>
+          <p style="margin:2px 0;"><strong>Schedule:</strong> <%= course.schedule %></p>
+          <p style="margin:2px 0;"><strong>Capacity left:</strong> <%= course.capacity_left %></p>
+          <p style="margin:2px 0;"><strong>Waitlist left:</strong> <%= course.waitlist_left %></p>
+          <p style="margin:2px 0;"><strong>Avg rating:</strong> <%= course.average_rating || "—" %></p>
+
+          <div class="links" style="margin-top:8px;">
+            <%# --- STUDENT ACTIONS --- %>
+            <% if (defined?(current_student) && current_student) ||
+                  (defined?(current_user) && current_user && current_user.class.name == 'Student') %>
+              <% student = current_user || current_student %>
+              <% status  = course.status_for(student) %>
+
+              <% if status.present? %>
+                <p><em><%= status == 'confirmed' ? 'Seat confirmed' : 'Waitlisted' %></em></p>
+                <% if (en = course.enrollments.where(student_id: student.id).where.not(status: 'dropped').first) %>
+                  <%= link_to 'Drop',
+                              enrollment_path(en),
+                              method: :delete,
+                              data: { confirm: 'Are you sure you want to drop this course?' },
+                              class: "btn btn-outline-danger btn-sm" %>
+                <% end %>
+              <% else %>
+                <% if course.capacity_left > 0 %>
+                  <%= link_to 'Enroll',
+                              new_enrollment_path(course_id: course.id, mode: 'confirm'),
+                              class: "btn btn-outline-success btn-sm" %>
+                  <% if cart.include?(course.id) %>
+                    <%= link_to 'Check cart', checkout_cart_path, class: "btn btn-success btn-sm" %>
+                  <% else %>
+                    <%= link_to 'Add to cart',
+                                  add_to_cart_path(course),
+                                  method: :post,
+                                  data: { turbo_frame: "cart_button_#{course.id}" },
+                                  class: "btn btn-outline-dark btn-sm" %>
+                  <% end %>
+                <% elsif course.waitlist_left > 0 %>
+                  <%= link_to 'Join Waitlist',
+                              new_enrollment_path(course_id: course.id, mode: 'waitlist'),
+                              class: "btn btn-outline-info btn-sm" %>
+                  <% if cart.include?(course.id) %>
+                    <%= link_to 'Check cart', checkout_cart_path, class: "btn btn-success btn-sm" %>
+                  <% else %>
+                    <%= button_to 'Add to cart',
+                                  add_to_cart_path(course),
+                                  method: :post,
+                                  data: { turbo_frame: "cart_button_#{course.id}" },
+                                  class: "btn btn-outline-primary btn-sm" %>
+                  <% end %>
+                <% else %>
+                  <button disabled>Full</button>
+                <% end %>
+              <% end %>
+            <% end %>
+            <%= link_to 'Show', course_path(course), class: "btn btn-outline-primary btn-sm" %>
+
+            <% if (defined?(current_admin) && current_admin) ||
+                  (defined?(current_user) && current_user.respond_to?(:admin?) && current_user.admin?) %>
+              <%= link_to 'Edit', edit_course_path(course), class: "btn btn-outline-warning btn-sm" %>
+                <%= link_to 'Delete',
+                            course_path(course),
+                            data: { turbo_method: :delete, confirm: 'Are you sure you want to delete the course?' },
+                            class: "btn btn-outline-danger btn-sm" %>
+            <% end %>
+            <% if ((defined?(current_admin) && current_admin) ||
+                  (defined?(current_user) && current_user.respond_to?(:admin?) && current_user.admin?))&& @student %>
+              <% status  = course.status_for(@student) %>
+              <% if status.present? and (en = course.enrollments.where(student_id: @student.id).where.not(status: 'dropped').first) %>
+                <%= link_to 'Drop Student',
+                            enrollment_path(en, student_id: @student.id),
+                            method: :delete,
+                            data: { confirm: "Are you sure you want to drop #{@student.name} from #{course.title} course?" },
+                            class: "btn btn-danger btn-sm" %>
+              <% else %>
+                <%= link_to 'Enroll Student',
+                            new_enrollment_path(course_id: course.id, student_id: @student.id, mode: 'confirm'),
+                            class: "btn btn-success btn-sm" %>
+              <% end %>
+            <% end %>
+          </div>
+        </article>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <p>No courses found.</p>
+<% end %>

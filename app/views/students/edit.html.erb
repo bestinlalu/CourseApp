@@ -1,0 +1,21 @@
+<% content_for :title, "Edit Profile" %>
+
+<div class="container my-4">
+  <div class="row justify-content-left">
+    <div class="col-md-8 col-lg-6">
+
+      <h2 class="mb-3">Edit Profile</h2>
+      <div class="card-body">
+        <%= render "form", student: @student %>
+      </div>
+      <div class="mt-4 text-left">
+        <% if current_user.is_a?(Admin) %>
+          <%= link_to "Back to All Students", students_path, class: "btn btn-secondary" %>
+        <% else %>
+          <%= link_to "Back to Profile", @student, class: "btn btn-primary" %>
+        <% end %>
+      </div>
+
+    </div>
+  </div>
+</div>

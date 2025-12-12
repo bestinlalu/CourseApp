@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Course Enrollment & Feedback System</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <!-- ✅ Bootstrap CSS from CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%#= javascript_include_tag "application", "data-turbo-track": "reload", defer: true %>
+    <%= javascript_include_tag "https://www.gstatic.com/charts/loader.js" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <!-- ✅ Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+    <% brand_text = current_user.present? ? "CourseApp " : "CourseApp " %>
+    <% brand_path = current_user.present? ? dashboard_path : login_path %>
+
+    <%= link_to brand_text, brand_path, class: "navbar-brand" %>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+            aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <% if current_user.present? %>
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <%= link_to "Home", dashboard_path, class: "nav-link" %>
+          </li>
+          <% if current_user.is_a?(Admin) %>
+          <li class="nav-item">
+            <%= link_to "Courses", courses_path, class: "nav-link" %>
+          </li>
+          <li class="nav-item">
+            <%= link_to "Students", students_path, class: "nav-link" %>
+          </li>
+          <li class="nav-item">
+            <%= link_to "Feedbacks", feedbacks_path, class: "nav-link" %>
+          </li>
+          <% end %>
+        </ul>
+
+        <% if current_user.is_a?(Student) %>
+          <div class="d-flex" style="margin-right:8px;">
+            <%= link_to "View Cart", checkout_cart_path, class: "btn btn-outline-light me-2" %>
+            <%= link_to "My Account", student_path(current_user), class: "btn btn-outline-light me-2" %>
+          </div>
+        <% end %>
+        <% if current_user.is_a?(Admin) %>
+          <div class="d-flex" style="margin-right:8px;">
+            <%= link_to "My Account", admin_path(current_user), class: "btn btn-outline-light me-2" %>
+          </div>
+        <% end %>
+
+        <div class="d-flex">
+          <%= button_to "Sign Out", logout_path, method: :delete, class: "btn btn-outline-light" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</nav>
+
+    <!-- ✅ Page content -->
+    <div class="container mt-4">
+      <% flash.each do |key, message| %>
+        <% bs = { notice: "success", alert: "warning", error: "danger" }[key.to_sym] || "info" %>
+        <div class="alert alert-<%= bs %> alert-dismissible fade show" role="alert">
+          <%= message %>
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+      <% end %>
+
+      <%= yield %>
+    </div>
+
+    <!-- ✅ Bootstrap JS Bundle (includes Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

@@ -1,0 +1,52 @@
+<!-- app/views/feedbacks/_form.html.erb -->
+<%= form_with(model: feedback, local: true, html: { class: "card" }) do |f| %>
+  <div class="card-body">
+    <% if feedback.errors.any? %>
+      <div class="alert alert-danger">
+        <strong><%= pluralize(feedback.errors.count, "error") %> blocked saving:</strong>
+        <ul class="mb-0">
+          <% feedback.errors.full_messages.each do |m| %><li><%= m %></li><% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="mb-3">
+      <label class="form-label">Course Name:</label><br/>
+      <% if (defined?(current_admin) && current_admin) %>
+        <%= f.collection_select :course_id, Course.order(:title), :id, :title, { prompt: "Select a course" }, { class: "form-select" } %>
+      <% else %>
+        <% if @eligible_courses.present? %>
+          <% if f.object.persisted? %>
+            <%= hidden_field_tag 'feedback[course_id]', f.object.course_id %>
+            <div class="form-control-plaintext"><%= f.object.course.title %></div>
+          <% else %>
+            <%= f.collection_select :course_id, @eligible_courses, :id, :title, { prompt: "Select one of your courses" }, { class: "form-select" } %>
+          <% end %>
+        <% else %>
+          <div class="form-text">You are not enrolled in any courses. You can’t submit feedback.</div>
+        <% end %>
+      <% end %>
+    </div>
+
+    <% if (defined?(current_admin) && current_admin) %>
+      <div class="mb-3">
+        <label class="form-label">Student</label>
+        <%= f.collection_select :student_id, Student.order(:username), :id, :username, { prompt: "Select a student" }, { class: "form-select" } %>
+      </div>
+    <% end %>
+
+    <div class="mb-3">
+      <label class="form-label">Rating (1–5)</label>
+      <%= f.number_field :rating, in: 1..5, step: 1, required: true, class: "form-control", style: "max-width: 120px" %>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Comment</label>
+      <%= f.text_area :comment, rows: 4, required: true, class: "form-control" %>
+    </div>
+  </div>
+  <div class="card-footer d-flex gap-2">
+    <%= f.submit class: "btn btn-primary" %>
+    <%= link_to "Cancel", feedbacks_path, data: { confirm: 'Are you sure you want to cancel?' },class: "btn btn-outline-secondary" %>
+  </div>
+<% end %>

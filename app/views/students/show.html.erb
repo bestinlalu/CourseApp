@@ -1,0 +1,35 @@
+<p class="text-success"><%= notice %></p>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="mb-0">Student Profile</h1>
+</div>
+
+<div class="d-flex justify-content-between align-items-start">
+  <div>
+    <div class="card-body">
+      <%= render @student %>
+    </div>
+  </div>
+
+  <div class="d-flex flex-column gap-2">
+  <% if current_user.is_a?(Admin) %>
+      <%= link_to "Edit Student", edit_student_path(@student), class: "btn btn-warning" %>
+      <%= link_to "Dashboard", dashboard_path, class: "btn btn-secondary" %>
+      <%= link_to "Student Feedbacks", feedbacks_path(student_username: @student.username), class: "btn btn-success" %>
+      <%= link_to "Enrollment History", enrollments_path(student_id: @student.id), class: "btn btn-primary" %>
+      <%= link_to "Back to students", students_path, class: "btn btn-dark" %>
+      <%= link_to "Enroll/Drop", courses_path(student_id: @student.id), class: "btn btn-info" %>
+      <%= link_to "Delete Account", @student, method: :delete,
+                  data: { confirm: "Are you sure want to remove this student account?" },
+                  class: "btn btn-danger" %>
+  <% else %>
+      <%= link_to "Edit Your Profile", edit_student_path(@student), class: "btn btn-warning" %>
+      <%= link_to "Dashboard", dashboard_path, class: "btn btn-secondary" %>
+      <%= link_to "My feedback", feedbacks_path(student_username: current_student.username), class: "btn btn-success" %>
+      <%= link_to "Enrollment History", enrollments_path, class: "btn btn-primary" %>
+      <%= link_to "Delete Account", @student, method: :delete,
+                  data: { confirm: "Are you sure to delete your account?" },
+                  class: "btn btn-danger" %>
+  <% end %>
+  </div>
+</div>

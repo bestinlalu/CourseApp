@@ -1,0 +1,44 @@
+<% content_for :title, "Enrollments" %>
+
+<% if notice %>
+  <div class="alert alert-success" role="alert">
+    <%= notice %>
+  </div>
+<% end %>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="mb-0">Enrollment History</h1>
+  <%= link_to "Back to Dashboard", dashboard_path, class: "btn btn-outline-secondary" %>
+</div>
+
+<div id="enrollments" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+  <% @enrollments.each do |enrollment| %>
+    <div class="col">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title"><%= enrollment.course.title %></h5>
+          <p class="card-text">
+            <strong>Instructor:</strong> <%= enrollment.course.instructor_name %><br>
+            <strong>Status:</strong> <%= enrollment.status.capitalize %><br>
+            <strong>Enrolled on:</strong> <%= enrollment.created_at.strftime("%B %d, %Y") %><br>
+            <% if enrollment.status == "dropped" %>
+              <strong>Dropped on:</strong> <%= enrollment.updated_at.strftime("%B %d, %Y") %>
+            <% end %>
+          </p>
+          <div class="d-flex flex-wrap gap-2 mt-3">
+            <%= link_to "View Course",
+                        course_path(enrollment.course),
+                        class: "btn btn-sm btn-primary" %>
+            <% if enrollment.status != "dropped" %>
+              <%= button_to "Drop Course",
+                            enrollment_path(enrollment, student_id: @student.id),
+                            method: :delete,
+                            data: { turbo_confirm: "Are you sure you want to drop this course?" },
+                            class: "btn btn-sm btn-danger" %>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>

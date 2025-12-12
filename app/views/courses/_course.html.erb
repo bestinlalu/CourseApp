@@ -1,0 +1,11 @@
+<div id="<%= dom_id(course) %>">
+  <h2>Title: <%= course.title %></h2>
+
+  <p><strong>Instructor:</strong> <%= course.instructor_name %></p>
+  <p><strong>Description:</strong> <%= course.description %></p>
+  <p><strong>Schedule:</strong> <%= course.schedule %></p>
+
+  <p><strong>Capacity left:</strong> <%= course.capacity_left %></p>
+  <p><strong>Waitlist left:</strong> <%= course.waitlist_left %></p>
+  <p><strong>Avg rating:</strong> <%= course.average_rating || '—' %></p>
+</div>

@@ -1,0 +1,17 @@
+<% content_for :title, "New enrollment" %>
+
+<h1>New enrollment</h1>
+
+<%= render "form", enrollment: @enrollment %>
+
+<br>
+
+<div>
+  <%= link_to "Course details",
+              course_path(@course),
+              class: "btn btn-sm btn-danger"%>
+
+  <%= link_to "View courses",
+              courses_path,
+              class: "btn btn-sm btn-primary"%>
+</div>

@@ -1,0 +1,287 @@
+Started GET "/" for ::1 at 2025-10-03 02:32:08 -0400
+  [1m[35m (2.3ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" varchar NOT NULL PRIMARY KEY) /*application='Cookbook'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" varchar NOT NULL PRIMARY KEY, "value" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='Cookbook'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Cookbook'*/[0m
+  
+ActiveRecord::PendingMigrationError (
+
+Migrations are pending. To resolve this issue, run:
+
+        bin/rails db:migrate
+
+You have 6 pending migrations:
+
+db/migrate/20250916051902_create_courses.rb
+db/migrate/20250916052447_create_enrollments.rb
+db/migrate/20250916052458_create_feedbacks.rb
+db/migrate/20250916052509_create_admins.rb
+db/migrate/20250916052528_create_students.rb
+db/migrate/20250916055840_remove_enrollment_number_from_enrollments.rb
+
+
+):
+  
+activerecord (8.0.2.1) lib/active_record/migration.rb:743:in 'ActiveRecord::Migration.check_pending_migrations'
+activerecord (8.0.2.1) lib/active_record/migration.rb:660:in 'block (2 levels) in ActiveRecord::Migration::CheckPending#call'
+activesupport (8.0.2.1) lib/active_support/file_update_checker.rb:85:in 'ActiveSupport::FileUpdateChecker#execute'
+activerecord (8.0.2.1) lib/active_record/migration.rb:665:in 'block in ActiveRecord::Migration::CheckPending#call'
+activerecord (8.0.2.1) lib/active_record/migration.rb:657:in 'Thread::Mutex#synchronize'
+activerecord (8.0.2.1) lib/active_record/migration.rb:657:in 'ActiveRecord::Migration::CheckPending#call'
+actionpack (8.0.2.1) lib/action_dispatch/middleware/callbacks.rb:31:in 'block in ActionDispatch::Callbacks#call'
+activesupport (8.0.2.1) lib/active_support/callbacks.rb:100:in 'ActiveSupport::Callbacks#run_callbacks'
+actionpack (8.0.2.1) lib/action_dispatch/middleware/callbacks.rb:30:in 'ActionDispatch::Callbacks#call'
+actionpack (8.0.2.1) lib/action_dispatch/middleware/executor.rb:16:in 'ActionDispatch::Executor#call'
+actionpack (8.0.2.1) lib/action_dispatch/middleware/actionable_exceptions.rb:18:in 'ActionDispatch::ActionableExceptions#call'
+actionpack (8.0.2.1) lib/action_dispatch/middleware/debug_exceptions.rb:31:in 'ActionDispatch::DebugExceptions#call'
+web-console (4.2.1) lib/web_console/middleware.rb:132:in 'WebConsole::Middleware#call_app'
+web-console (4.2.1) lib/web_console/middleware.rb:28:in 'block in WebConsole::Middleware#call'
+web-console (4.2.1) lib/web_console/middleware.rb:17:in 'Kernel#catch'
+web-console (4.2.1) lib/web_console/middleware.rb:17:in 'WebConsole::Middleware#call'
+actionpack (8.0.2.1) lib/action_dispatch/middleware/show_exceptions.rb:32:in 'ActionDispatch::ShowExceptions#call'
+railties (8.0.2.1) lib/rails/rack/logger.rb:41:in 'Rails::Rack::Logger#call_app'
+railties (8.0.2.1) lib/rails/rack/logger.rb:29:in 'Rails::Rack::Logger#call'
+actionpack (8.0.2.1) lib/action_dispatch/middleware/remote_ip.rb:96:in 'ActionDispatch::RemoteIp#call'
+actionpack (8.0.2.1) lib/action_dispatch/middleware/request_id.rb:34:in 'ActionDispatch::RequestId#call'
+rack (3.2.1) lib/rack/method_override.rb:28:in 'Rack::MethodOverride#call'
+rack (3.2.1) lib/rack/runtime.rb:24:in 'Rack::Runtime#call'
+actionpack (8.0.2.1) lib/action_dispatch/middleware/server_timing.rb:61:in 'block in ActionDispatch::ServerTiming#call'
+actionpack (8.0.2.1) lib/action_dispatch/middleware/server_timing.rb:26:in 'ActionDispatch::ServerTiming::Subscriber#collect_events'
+actionpack (8.0.2.1) lib/action_dispatch/middleware/server_timing.rb:60:in 'ActionDispatch::ServerTiming#call'
+actionpack (8.0.2.1) lib/action_dispatch/middleware/executor.rb:16:in 'ActionDispatch::Executor#call'
+actionpack (8.0.2.1) lib/action_dispatch/middleware/static.rb:27:in 'ActionDispatch::Static#call'
+rack (3.2.1) lib/rack/sendfile.rb:114:in 'Rack::Sendfile#call'
+actionpack (8.0.2.1) lib/action_dispatch/middleware/host_authorization.rb:143:in 'ActionDispatch::HostAuthorization#call'
+railties (8.0.2.1) lib/rails/engine.rb:535:in 'Rails::Engine#call'
+puma (7.0.3) lib/puma/configuration.rb:299:in 'Puma::Configuration::ConfigMiddleware#call'
+puma (7.0.3) lib/puma/request.rb:101:in 'block in Puma::Request#handle_request'
+puma (7.0.3) lib/puma/thread_pool.rb:346:in 'Puma::ThreadPool#with_force_shutdown'
+puma (7.0.3) lib/puma/request.rb:100:in 'Puma::Request#handle_request'
+puma (7.0.3) lib/puma/server.rb:497:in 'Puma::Server#process_client'
+puma (7.0.3) lib/puma/server.rb:266:in 'block in Puma::Server#run'
+puma (7.0.3) lib/puma/thread_pool.rb:173:in 'block in Puma::ThreadPool#spawn_thread'
+  [1m[36mActiveRecord::InternalMetadata Load (0.0ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='Cookbook'*/[0m
+  [1m[36mActiveRecord::InternalMetadata Create (0.3ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES ('environment', 'development', '2025-10-03 06:32:21.821876', '2025-10-03 06:32:21.821877') RETURNING "key" /*application='Cookbook'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Cookbook'*/[0m
+Migrating to CreateCourses (20250916051902)
+  [1m[36mTRANSACTION (0.2ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='Cookbook'*/[0m
+  [1m[35m (1.7ms)[0m  [1m[35mCREATE TABLE "courses" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "title" varchar, "instructor_name" varchar, "description" text, "schedule" varchar, "capacity" integer, "waitlist_capacity" integer, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='Cookbook'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.0ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20250916051902') RETURNING "version" /*application='Cookbook'*/[0m
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='Cookbook'*/[0m
+Migrating to CreateEnrollments (20250916052447)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='Cookbook'*/[0m
+  [1m[35m (0.9ms)[0m  [1m[35mCREATE TABLE "enrollments" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "enrollment_number" varchar, "course_id" integer NOT NULL, "student_id" integer NOT NULL, "phone_number" varchar, "status" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_2e119501f4"
+FOREIGN KEY ("course_id")
+  REFERENCES "courses" ("id")
+, CONSTRAINT "fk_rails_f01c555e06"
+FOREIGN KEY ("student_id")
+  REFERENCES "students" ("id")
+) /*application='Cookbook'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_enrollments_on_course_id" ON "enrollments" ("course_id") /*application='Cookbook'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE INDEX "index_enrollments_on_student_id" ON "enrollments" ("student_id") /*application='Cookbook'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20250916052447') RETURNING "version" /*application='Cookbook'*/[0m
+  [1m[36mTRANSACTION (3.9ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='Cookbook'*/[0m
+Migrating to CreateFeedbacks (20250916052458)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='Cookbook'*/[0m
+  [1m[35m (3.9ms)[0m  [1m[35mCREATE TABLE "feedbacks" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "course_id" integer NOT NULL, "student_id" integer NOT NULL, "rating" integer, "comment" text, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_5c65d31655"
+FOREIGN KEY ("course_id")
+  REFERENCES "courses" ("id")
+, CONSTRAINT "fk_rails_96e4b8b7e1"
+FOREIGN KEY ("student_id")
+  REFERENCES "students" ("id")
+) /*application='Cookbook'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE INDEX "index_feedbacks_on_course_id" ON "feedbacks" ("course_id") /*application='Cookbook'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "index_feedbacks_on_student_id" ON "feedbacks" ("student_id") /*application='Cookbook'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.9ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20250916052458') RETURNING "version" /*application='Cookbook'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='Cookbook'*/[0m
+Migrating to CreateAdmins (20250916052509)
+  [1m[36mTRANSACTION (0.6ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='Cookbook'*/[0m
+  [1m[35m (1.5ms)[0m  [1m[35mCREATE TABLE "admins" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "username" varchar, "password" varchar, "name" varchar, "email" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='Cookbook'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20250916052509') RETURNING "version" /*application='Cookbook'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='Cookbook'*/[0m
+Migrating to CreateStudents (20250916052528)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='Cookbook'*/[0m
+  [1m[35m (0.5ms)[0m  [1m[35mCREATE TABLE "students" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "username" varchar, "password" varchar, "name" varchar, "address" varchar, "email" varchar, "phone_number" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='Cookbook'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (2.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20250916052528') RETURNING "version" /*application='Cookbook'*/[0m
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='Cookbook'*/[0m
+Migrating to RemoveEnrollmentNumberFromEnrollments (20250916055840)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[35mBEGIN immediate TRANSACTION /*application='Cookbook'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[35mPRAGMA foreign_keys /*application='Cookbook'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys /*application='Cookbook'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = ON /*application='Cookbook'*/[0m
+  [1m[35m (0.2ms)[0m  [1m[35mPRAGMA foreign_keys = OFF /*application='Cookbook'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TEMPORARY TABLE "aenrollments" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "enrollment_number" varchar, "course_id" integer NOT NULL, "student_id" integer NOT NULL, "phone_number" varchar, "status" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL) /*application='Cookbook'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "tindex_aenrollments_on_student_id" ON "aenrollments" ("student_id") /*application='Cookbook'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "tindex_aenrollments_on_course_id" ON "aenrollments" ("course_id") /*application='Cookbook'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[32mINSERT INTO "aenrollments" ("id","enrollment_number","course_id","student_id","phone_number","status","created_at","updated_at")
+                     SELECT "id","enrollment_number","course_id","student_id","phone_number","status","created_at","updated_at" FROM "enrollments" /*application='Cookbook'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mDROP TABLE "enrollments" /*application='Cookbook'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mCREATE TABLE "enrollments" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "course_id" integer NOT NULL, "student_id" integer NOT NULL, "phone_number" varchar, "status" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL, CONSTRAINT "fk_rails_f01c555e06"
+FOREIGN KEY ("student_id")
+  REFERENCES "students" ("id")
+, CONSTRAINT "fk_rails_2e119501f4"
+FOREIGN KEY ("course_id")
+  REFERENCES "courses" ("id")
+) /*application='Cookbook'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "index_enrollments_on_course_id" ON "enrollments" ("course_id") /*application='Cookbook'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "index_enrollments_on_student_id" ON "enrollments" ("student_id") /*application='Cookbook'*/[0m
+  [1m[35mSQL (0.0ms)[0m  [1m[32mINSERT INTO "enrollments" ("id","course_id","student_id","phone_number","status","created_at","updated_at")
+                     SELECT "id","course_id","student_id","phone_number","status","created_at","updated_at" FROM "aenrollments" /*application='Cookbook'*/[0m
+  [1m[35m (0.1ms)[0m  [1m[35mDROP TABLE "aenrollments" /*application='Cookbook'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA defer_foreign_keys = 0 /*application='Cookbook'*/[0m
+  [1m[35m (0.0ms)[0m  [1m[35mPRAGMA foreign_keys = 1 /*application='Cookbook'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.0ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES ('20250916055840') RETURNING "version" /*application='Cookbook'*/[0m
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[35mCOMMIT TRANSACTION /*application='Cookbook'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.1ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Cookbook'*/[0m
+Started GET "/" for ::1 at 2025-10-03 02:32:27 -0400
+  [1m[36mActiveRecord::SchemaMigration Load (0.6ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Cookbook'*/[0m
+Processing by SessionController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering session/new.html.erb within layouts/application
+  Rendered session/new.html.erb within layouts/application (Duration: 2.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 54.2ms | GC: 0.0ms)
+Completed 200 OK in 1367ms (Views: 67.3ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 65.4ms)
+
+
+Started POST "/login" for ::1 at 2025-10-03 02:32:34 -0400
+Processing by SessionController#create as TURBO_STREAM
+  Parameters: {"authenticity_token" => "[FILTERED]", "username" => "admin", "password" => "[FILTERED]", "commit" => "Login"}
+  [1m[36mAdmin Load (0.1ms)[0m  [1m[34mSELECT "admins".* FROM "admins" WHERE "admins"."username" = 'admin' LIMIT 1 /*action='create',application='Cookbook',controller='session'*/[0m
+  ↳ app/controllers/session_controller.rb:10:in 'SessionController#create'
+  [1m[36mStudent Load (4.5ms)[0m  [1m[34mSELECT "students".* FROM "students" WHERE "students"."username" = 'admin' LIMIT 1 /*action='create',application='Cookbook',controller='session'*/[0m
+  ↳ app/controllers/session_controller.rb:17:in 'SessionController#create'
+  Rendering layout layouts/application.html.erb
+  Rendering session/new.html.erb within layouts/application
+  Rendered session/new.html.erb within layouts/application (Duration: 2.6ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 13.0ms | GC: 0.0ms)
+Completed 422 Unprocessable Content in 156ms (Views: 14.6ms | ActiveRecord: 7.0ms (2 queries, 0 cached) | GC: 21.8ms)
+
+
+Started POST "/login" for ::1 at 2025-10-03 02:32:38 -0400
+Processing by SessionController#create as TURBO_STREAM
+  Parameters: {"authenticity_token" => "[FILTERED]", "username" => "admin", "password" => "[FILTERED]", "commit" => "Login"}
+  [1m[36mAdmin Load (3.9ms)[0m  [1m[34mSELECT "admins".* FROM "admins" WHERE "admins"."username" = 'admin' LIMIT 1 /*action='create',application='Cookbook',controller='session'*/[0m
+  ↳ app/controllers/session_controller.rb:10:in 'SessionController#create'
+  [1m[36mStudent Load (0.3ms)[0m  [1m[34mSELECT "students".* FROM "students" WHERE "students"."username" = 'admin' LIMIT 1 /*action='create',application='Cookbook',controller='session'*/[0m
+  ↳ app/controllers/session_controller.rb:17:in 'SessionController#create'
+  Rendering layout layouts/application.html.erb
+  Rendering session/new.html.erb within layouts/application
+  Rendered session/new.html.erb within layouts/application (Duration: 3.3ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 6.5ms | GC: 0.0ms)
+Completed 422 Unprocessable Content in 60ms (Views: 11.8ms | ActiveRecord: 4.1ms (2 queries, 0 cached) | GC: 0.0ms)
+
+
+  [1m[36mActiveRecord::InternalMetadata Load (0.2ms)[0m  [1m[34mSELECT * FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = 'environment' ORDER BY "ar_internal_metadata"."key" ASC LIMIT 1 /*application='Cookbook'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Cookbook'*/[0m
+  [1m[36mActiveRecord::SchemaMigration Load (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Cookbook'*/[0m
+Started GET "/" for ::1 at 2025-10-03 02:33:23 -0400
+  [1m[36mActiveRecord::SchemaMigration Load (0.7ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC /*application='Cookbook'*/[0m
+Processing by SessionController#new as HTML
+  Rendering layout layouts/application.html.erb
+  Rendering session/new.html.erb within layouts/application
+  Rendered session/new.html.erb within layouts/application (Duration: 1.2ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 31.6ms | GC: 0.0ms)
+Completed 200 OK in 233ms (Views: 38.0ms | ActiveRecord: 0.0ms (0 queries, 0 cached) | GC: 22.1ms)
+
+
+Started POST "/login" for ::1 at 2025-10-03 02:33:28 -0400
+Processing by SessionController#create as TURBO_STREAM
+  Parameters: {"authenticity_token" => "[FILTERED]", "username" => "admin", "password" => "[FILTERED]", "commit" => "Login"}
+  [1m[36mAdmin Load (0.1ms)[0m  [1m[34mSELECT "admins".* FROM "admins" WHERE "admins"."username" = 'admin' LIMIT 1 /*action='create',application='Cookbook',controller='session'*/[0m
+  ↳ app/controllers/session_controller.rb:10:in 'SessionController#create'
+Redirected to http://localhost:3000/dashboard.1
+Completed 302 Found in 89ms (ActiveRecord: 2.9ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/dashboard.1" for ::1 at 2025-10-03 02:33:28 -0400
+Processing by DashboardController#show as */*
+  [1m[36mAdmin Load (5.0ms)[0m  [1m[34mSELECT "admins".* FROM "admins" WHERE "admins"."id" = 1 LIMIT 1 /*action='show',application='Cookbook',controller='dashboard'*/[0m
+  ↳ app/controllers/application_controller.rb:10:in 'ApplicationController#current_admin'
+  [1m[36mStudent Count (1.2ms)[0m  [1m[34mSELECT COUNT(*) FROM "students" /*action='show',application='Cookbook',controller='dashboard'*/[0m
+  ↳ app/controllers/dashboard_controller.rb:7:in 'DashboardController#show'
+  [1m[36mEnrollment Count (0.3ms)[0m  [1m[34mSELECT COUNT(*) FROM "enrollments" WHERE (created_at >= '2025-10-03') /*action='show',application='Cookbook',controller='dashboard'*/[0m
+  ↳ app/controllers/dashboard_controller.rb:8:in 'DashboardController#show'
+  [1m[36mCourse Count (0.4ms)[0m  [1m[34mSELECT COUNT(*) FROM "courses" /*action='show',application='Cookbook',controller='dashboard'*/[0m
+  ↳ app/controllers/dashboard_controller.rb:9:in 'DashboardController#show'
+  Rendering layout layouts/application.html.erb
+  Rendering dashboard/show.html.erb within layouts/application
+  [1m[36mEnrollment Count (17.2ms)[0m  [1m[34mSELECT COUNT(*) AS "count_all", groupdate_internal('day', "enrollments"."created_at", 'Etc/UTC', 0, NULL) AS "groupdate_internal_day_enrollments_created_at_etc_utc_0_null" FROM "enrollments" WHERE "enrollments"."created_at" BETWEEN '2025-09-26 06:33:28.702162' AND '2025-10-03 06:33:28.702349' AND ("enrollments"."created_at" IS NOT NULL) GROUP BY groupdate_internal('day', "enrollments"."created_at", 'Etc/UTC', 0, NULL) /*action='show',application='Cookbook',controller='dashboard'*/[0m
+  ↳ app/helpers/dashboard_helper.rb:5:in 'DashboardHelper#enrollment_chart'
+  [1m[36mEnrollment Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) AS "count_all", "courses"."title" AS "courses_title" FROM "enrollments" INNER JOIN "courses" ON "courses"."id" = "enrollments"."course_id" GROUP BY "courses"."title" /*action='show',application='Cookbook',controller='dashboard'*/[0m
+  ↳ app/helpers/dashboard_helper.rb:27:in 'DashboardHelper#course_chart'
+  [1m[36mEnrollment Count (0.8ms)[0m  [1m[34mSELECT COUNT(DISTINCT "enrollments"."student_id") FROM "enrollments" /*action='show',application='Cookbook',controller='dashboard'*/[0m
+  ↳ app/helpers/dashboard_helper.rb:48:in 'DashboardHelper#student_chart'
+  [1m[36mCACHE Student Count (2.5ms)[0m  [1m[34mSELECT COUNT(*) FROM "students"[0m
+  ↳ app/helpers/dashboard_helper.rb:49:in 'DashboardHelper#student_chart'
+  [1m[36mStudent Load (0.5ms)[0m  [1m[34mSELECT "students".* FROM "students" ORDER BY "students"."created_at" DESC LIMIT 5 /*action='show',application='Cookbook',controller='dashboard'*/[0m
+  ↳ app/views/dashboard/_stats.html.erb:27
+  Rendered dashboard/_stats.html.erb (Duration: 204.9ms | GC: 22.0ms)
+  Rendered dashboard/show.html.erb within layouts/application (Duration: 208.1ms | GC: 22.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 213.5ms | GC: 22.0ms)
+Completed 200 OK in 316ms (Views: 196.7ms | ActiveRecord: 30.8ms (9 queries, 1 cached) | GC: 22.0ms)
+
+
+Started GET "/" for ::1 at 2025-10-03 02:33:30 -0400
+Processing by SessionController#new as HTML
+  [1m[36mAdmin Load (0.1ms)[0m  [1m[34mSELECT "admins".* FROM "admins" WHERE "admins"."id" = 1 LIMIT 1 /*action='new',application='Cookbook',controller='session'*/[0m
+  ↳ app/controllers/application_controller.rb:10:in 'ApplicationController#current_admin'
+Redirected to http://localhost:3000/dashboard
+Filter chain halted as :redirect_if_logged_in rendered or redirected
+Completed 302 Found in 70ms (ActiveRecord: 0.1ms (1 query, 0 cached) | GC: 0.0ms)
+
+
+Started GET "/dashboard" for ::1 at 2025-10-03 02:33:30 -0400
+Processing by DashboardController#show as HTML
+  [1m[36mAdmin Load (0.1ms)[0m  [1m[34mSELECT "admins".* FROM "admins" WHERE "admins"."id" = 1 LIMIT 1 /*action='show',application='Cookbook',controller='dashboard'*/[0m
+  ↳ app/controllers/application_controller.rb:10:in 'ApplicationController#current_admin'
+  [1m[36mStudent Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "students" /*action='show',application='Cookbook',controller='dashboard'*/[0m
+  ↳ app/controllers/dashboard_controller.rb:7:in 'DashboardController#show'
+  [1m[36mEnrollment Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "enrollments" WHERE (created_at >= '2025-10-03') /*action='show',application='Cookbook',controller='dashboard'*/[0m
+  ↳ app/controllers/dashboard_controller.rb:8:in 'DashboardController#show'
+  [1m[36mCourse Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "courses" /*action='show',application='Cookbook',controller='dashboard'*/[0m
+  ↳ app/controllers/dashboard_controller.rb:9:in 'DashboardController#show'
+  Rendering layout layouts/application.html.erb
+  Rendering dashboard/show.html.erb within layouts/application
+  [1m[36mEnrollment Count (8.0ms)[0m  [1m[34mSELECT COUNT(*) AS "count_all", groupdate_internal('day', "enrollments"."created_at", 'Etc/UTC', 0, NULL) AS "groupdate_internal_day_enrollments_created_at_etc_utc_0_null" FROM "enrollments" WHERE "enrollments"."created_at" BETWEEN '2025-09-26 06:33:30.858711' AND '2025-10-03 06:33:30.861666' AND ("enrollments"."created_at" IS NOT NULL) GROUP BY groupdate_internal('day', "enrollments"."created_at", 'Etc/UTC', 0, NULL) /*action='show',application='Cookbook',controller='dashboard'*/[0m
+  ↳ app/helpers/dashboard_helper.rb:5:in 'DashboardHelper#enrollment_chart'
+  [1m[36mEnrollment Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) AS "count_all", "courses"."title" AS "courses_title" FROM "enrollments" INNER JOIN "courses" ON "courses"."id" = "enrollments"."course_id" GROUP BY "courses"."title" /*action='show',application='Cookbook',controller='dashboard'*/[0m
+  ↳ app/helpers/dashboard_helper.rb:27:in 'DashboardHelper#course_chart'
+  [1m[36mEnrollment Count (0.0ms)[0m  [1m[34mSELECT COUNT(DISTINCT "enrollments"."student_id") FROM "enrollments" /*action='show',application='Cookbook',controller='dashboard'*/[0m
+  ↳ app/helpers/dashboard_helper.rb:48:in 'DashboardHelper#student_chart'
+  [1m[36mCACHE Student Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "students"[0m
+  ↳ app/helpers/dashboard_helper.rb:49:in 'DashboardHelper#student_chart'
+  [1m[36mStudent Load (0.1ms)[0m  [1m[34mSELECT "students".* FROM "students" ORDER BY "students"."created_at" DESC LIMIT 5 /*action='show',application='Cookbook',controller='dashboard'*/[0m
+  ↳ app/views/dashboard/_stats.html.erb:27
+  Rendered dashboard/_stats.html.erb (Duration: 36.4ms | GC: 0.4ms)
+  Rendered dashboard/show.html.erb within layouts/application (Duration: 38.9ms | GC: 0.4ms)
+  Rendered layout layouts/application.html.erb (Duration: 46.7ms | GC: 0.4ms)
+Completed 200 OK in 82ms (Views: 38.9ms | ActiveRecord: 8.4ms (9 queries, 1 cached) | GC: 0.4ms)
+
+
+Started GET "/dashboard" for ::1 at 2025-10-03 02:33:35 -0400
+Processing by DashboardController#show as HTML
+  [1m[36mAdmin Load (1.2ms)[0m  [1m[34mSELECT "admins".* FROM "admins" WHERE "admins"."id" = 1 LIMIT 1 /*action='show',application='Cookbook',controller='dashboard'*/[0m
+  ↳ app/controllers/application_controller.rb:10:in 'ApplicationController#current_admin'
+  [1m[36mStudent Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "students" /*action='show',application='Cookbook',controller='dashboard'*/[0m
+  ↳ app/controllers/dashboard_controller.rb:7:in 'DashboardController#show'
+  [1m[36mEnrollment Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) FROM "enrollments" WHERE (created_at >= '2025-10-03') /*action='show',application='Cookbook',controller='dashboard'*/[0m
+  ↳ app/controllers/dashboard_controller.rb:8:in 'DashboardController#show'
+  [1m[36mCourse Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "courses" /*action='show',application='Cookbook',controller='dashboard'*/[0m
+  ↳ app/controllers/dashboard_controller.rb:9:in 'DashboardController#show'
+  Rendering layout layouts/application.html.erb
+  Rendering dashboard/show.html.erb within layouts/application
+  [1m[36mEnrollment Count (0.6ms)[0m  [1m[34mSELECT COUNT(*) AS "count_all", groupdate_internal('day', "enrollments"."created_at", 'Etc/UTC', 0, NULL) AS "groupdate_internal_day_enrollments_created_at_etc_utc_0_null" FROM "enrollments" WHERE "enrollments"."created_at" BETWEEN '2025-09-26 06:33:35.894014' AND '2025-10-03 06:33:35.894131' AND ("enrollments"."created_at" IS NOT NULL) GROUP BY groupdate_internal('day', "enrollments"."created_at", 'Etc/UTC', 0, NULL) /*action='show',application='Cookbook',controller='dashboard'*/[0m
+  ↳ app/helpers/dashboard_helper.rb:5:in 'DashboardHelper#enrollment_chart'
+  [1m[36mEnrollment Count (0.1ms)[0m  [1m[34mSELECT COUNT(*) AS "count_all", "courses"."title" AS "courses_title" FROM "enrollments" INNER JOIN "courses" ON "courses"."id" = "enrollments"."course_id" GROUP BY "courses"."title" /*action='show',application='Cookbook',controller='dashboard'*/[0m
+  ↳ app/helpers/dashboard_helper.rb:27:in 'DashboardHelper#course_chart'
+  [1m[36mEnrollment Count (0.1ms)[0m  [1m[34mSELECT COUNT(DISTINCT "enrollments"."student_id") FROM "enrollments" /*action='show',application='Cookbook',controller='dashboard'*/[0m
+  ↳ app/helpers/dashboard_helper.rb:48:in 'DashboardHelper#student_chart'
+  [1m[36mCACHE Student Count (0.0ms)[0m  [1m[34mSELECT COUNT(*) FROM "students"[0m
+  ↳ app/helpers/dashboard_helper.rb:49:in 'DashboardHelper#student_chart'
+  [1m[36mStudent Load (0.2ms)[0m  [1m[34mSELECT "students".* FROM "students" ORDER BY "students"."created_at" DESC LIMIT 5 /*action='show',application='Cookbook',controller='dashboard'*/[0m
+  ↳ app/views/dashboard/_stats.html.erb:27
+  Rendered dashboard/_stats.html.erb (Duration: 39.7ms | GC: 0.0ms)
+  Rendered dashboard/show.html.erb within layouts/application (Duration: 40.1ms | GC: 0.0ms)
+  Rendered layout layouts/application.html.erb (Duration: 47.9ms | GC: 0.0ms)
+Completed 200 OK in 132ms (Views: 53.3ms | ActiveRecord: 2.4ms (9 queries, 1 cached) | GC: 0.2ms)
+
+

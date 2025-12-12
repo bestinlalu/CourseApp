@@ -1,0 +1,19 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Admins" %>
+
+<h1>Admins</h1>
+
+<div id="admins">
+  <% @admins.each do |admin| %>
+    <%= render admin %>
+    <p>
+      <%= link_to "Show this admin", admin %>
+    </p>
+    <p>
+      <%= link_to "Show all students", students_path %>
+    </p>
+  <% end %>
+</div>
+
+

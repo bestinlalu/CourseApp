@@ -1,0 +1,11 @@
+<% content_for :title, "Edit the course" %>
+
+<h1>Editing course</h1>
+
+<%= render "form", course: @course %>
+
+<br>
+
+<div>
+  <%= link_to "Back", @course, class: "btn btn-secondary" %>
+</div>

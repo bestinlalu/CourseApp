@@ -1,0 +1,69 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, @course.title %>
+
+<div class="d-flex justify-content-between align-items-start">
+  <div class="card" style="min-width: 300px; max-width: 600px;">
+    <div class="card-body">
+      <%= render @course %>
+    </div>
+  </div>
+
+  <div class="d-flex flex-column gap-2">
+
+    <%# --- STUDENT ACTIONS --- %>
+      <% if (defined?(current_student) && current_student) ||
+            (defined?(current_user) && current_user && current_user.class.name == 'Student') %>
+        <% student = current_user || current_student %>
+        <% status  = @course.status_for(student) %>
+
+        <% if status.present? %>
+          <div class="alert <%= status == 'confirmed' ? 'alert-success' : 'alert-warning' %>" role="alert">
+            <em><%= status == 'confirmed' ? 'Seat confirmed' : 'Waitlisted' %></em>
+          </div>
+          <% if (en = @course.enrollments.where(student_id: student.id).where.not(status: 'dropped').first) %>
+              <%= link_to 'Drop',
+                          enrollment_path(en),
+                          method: :delete,
+                          data: { confirm: 'Are you sure you want to drop this course?' },
+                          class: 'btn btn-danger' %>
+          <% end %>
+        <% else %>
+            <% if @course.capacity_left > 0 %>
+              <%= link_to 'Enroll',
+                          new_enrollment_path(course_id: @course.id, mode: 'confirm'),
+                          class: 'btn btn-success' %>
+            <% elsif @course.waitlist_left > 0 %>
+              <%= link_to 'Join Waitlist',
+                          new_enrollment_path(course_id: @course.id, mode: 'waitlist'),
+                          class: 'btn btn-warning' %>
+            <% else %>
+              <button disabled>Full</button>
+            <% end %>
+        <% end %>
+      <% end %>
+
+        <%= link_to 'Feedbacks', feedbacks_path(course_title: @course.title), class: 'btn btn-info' %>
+      <% if (defined?(current_admin) && current_admin) ||
+            ((defined?(current_student) && current_student) && @course.enrolled?(current_student)) ||
+            ((defined?(current_user) && current_user) && current_user.class.name == 'Student' && @course.enrolled?(current_user)) %>
+          <%= link_to 'Add feedback', new_feedback_path(course_id: @course.id), class: 'btn btn-primary' %>
+      <% end %>
+
+      <%# --- ADMIN ACTIONS (guarded) --- %>
+      <% if (defined?(current_admin) && current_admin) ||
+            (defined?(current_user) && current_user.respond_to?(:admin?) && current_user.admin?) %>
+          <%= link_to 'View enrolled students', students_path(course_id: @course.id), class: 'btn btn-success' %>
+          <%= link_to 'Edit this course', edit_course_path(@course), class: 'btn btn-warning' %>
+          <%= link_to 'Delete this course',
+                      course_path(@course),
+                      data: { turbo_method: :delete, confirm: 'Are you sure you want to delete this course?' },
+                      class: 'btn btn-danger' %>
+      <% end %>
+    <%= link_to 'Back to courses',
+                courses_path,
+                class: 'btn btn-secondary' %>
+
+
+  </div>
+</div>

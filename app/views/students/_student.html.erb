@@ -1,0 +1,29 @@
+<div id="<%= dom_id student %>">
+  <p>
+    <strong>Username:</strong>
+    <%= student.username %>
+  </p>
+
+  <p>
+    <strong>Name:</strong>
+    <%= student.name %>
+  </p>
+
+  <% if current_user.is_a?(Student) %>
+    <p>
+      <strong>Address:</strong>
+      <%= student.address %>
+    </p>
+  <% end %>
+
+  <p>
+    <strong>Email:</strong>
+    <%= student.email %>
+  </p>
+
+  <p>
+    <strong>Phone number:</strong>
+    <%= student.phone_number %>
+  </p>
+
+</div>
